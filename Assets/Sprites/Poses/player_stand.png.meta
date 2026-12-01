@@ -118,12 +118,12 @@ TextureImporter:
       name: player_stand_0
       rect:
         serializedVersion: 2
-        x: 9
+        x: 10
         y: 0
-        width: 62
-        height: 97
+        width: 64
+        height: 101
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: db000753f2aba619db8befcc5339fe97
     internalID: 0
     vertices: []
     indices: 
