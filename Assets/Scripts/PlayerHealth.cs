@@ -14,6 +14,7 @@ public class PlayerHealth : MonoBehaviour
     [Header("Daño y Respawn")]
     public float invulnerabilityDuration = 0.8f;
     public bool respawnOnDeath = true;
+    public float fallYThreshold = -9f;
 
     public event Action<int, int> OnHealthChanged;
 
@@ -39,6 +40,18 @@ public class PlayerHealth : MonoBehaviour
         startPosition = transform.position;
         currentHearts = Mathf.Clamp(currentHearts, 1, maxHearts);
         OnHealthChanged?.Invoke(currentHearts, maxHearts);
+    }
+
+    void Update()
+    {
+        if (transform.position.y < fallYThreshold)
+        {
+            ChangeHearts(-1);
+            if (currentHearts > 0)
+            {
+                ResetPosition();
+            }
+        }
     }
 
     /// <summary>
@@ -93,13 +106,18 @@ public class PlayerHealth : MonoBehaviour
         return true;
     }
 
-    private void Respawn()
+    private void ResetPosition()
     {
         transform.position = startPosition;
         if (rb != null)
         {
             rb.linearVelocity = Vector2.zero;
         }
+    }
+
+    private void Respawn()
+    {
+        ResetPosition();
         if (spriteRenderer != null)
         {
             if (flashRoutine != null)

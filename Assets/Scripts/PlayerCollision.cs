@@ -2,14 +2,25 @@ using UnityEngine;
 
 public class PlayerCollision : MonoBehaviour
 {
-    [SerializeField] private string obstacleTag = "Obstacle";
+    public AudioClip crashSound;
+    [Range(0f, 1f)]
+    public float crashVolume = 0.9f;
+
+    private bool crashed;
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (string.IsNullOrEmpty(obstacleTag)) return;
+        if (crashed) return;
 
-        if (collision.gameObject.tag == obstacleTag)
+        if (collision.gameObject.CompareTag("Obstacle"))
         {
+            crashed = true;
+
+            if (crashSound != null)
+            {
+                AudioSource.PlayClipAtPoint(crashSound, transform.position, crashVolume);
+            }
+
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.GameOver();

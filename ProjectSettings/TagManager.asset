@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - cactus
+  - Obstacle
   layers:
   - Default
   - TransparentFX
