@@ -10,7 +10,7 @@ Videojuego de plataformas 2D desarrollado en **Unity 6 (`6000.6.9f1`, URP 2D)** 
 
 ## Capturas / Demo
 
-![Vista previa — 2D Desert Platformer](docs/screenshots/main.jpg)
+![Vista previa — 2D Desert Platformer](docs/screenshots/main.png)
 
 ---
 
@@ -69,8 +69,8 @@ cd ProyectoLenguajes
 
 | Indicador | Valor |
 |---|---|
-| Commits totales | 6 |
-| Issues/PRs fusionados | 0 (desarrollo incremental por sesiones de clase) |
+| Commits totales | 7 |
+| Issues/PRs fusionados | 0 / 1 (PR pendiente en `docs/actualiza-captura-juego`) |
 | Cobertura de pruebas | Verificación funcional manual en Unity Editor (Play Mode + Gizmos de depuración) |
 | Última actualización | 2026-12-17 |
 
